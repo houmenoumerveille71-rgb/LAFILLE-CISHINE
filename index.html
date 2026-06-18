@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>LAFILLE-CISHINE by CINO — La Collection Premium</title>
+<meta name="description" content="Découvrez la collection premium LAFILLE-CISHINE by CINO : leggings, ensembles et brassières tendance disponibles sur commande via WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4ded6'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%239a7530' font-family='Georgia'%3EL%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Allura&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --marble-1: #fdf3f0;
+    --marble-2: #f4ded6;
+    --rose-1: #e2a69d;
+    --rose-2: #c57b71;
+    --ink: #2c2620;
+    --card: rgba(255, 255, 255, 0.8);
+    --gold-1: #ddb979;
+    --gold-2: #9a7530;
+    --olive: #556b2f;
+    --sand: #dfc4a5;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.6), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.5), transparent 50%),
+      linear-gradient(135deg, var(--marble-1), var(--marble-2));
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage {
+    flex: 1; position: relative; width: 100%; padding: 50px 24px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+
+  .pagination {
+    margin-top: 30px; margin-bottom: 30px; display: flex; gap: 15px; align-items: center; z-index: 2;
+  }
+  .pagination button {
+    padding: 10px 20px; border-radius: 30px; border: 1px solid var(--gold-1);
+    background: var(--card); color: var(--ink); font-family: 'Poppins', sans-serif;
+    font-weight: 500; cursor: pointer; transition: all 0.2s;
+  }
+  .pagination button:hover:not(:disabled) {
+    background: var(--gold-1); color: #fff;
+  }
+  .pagination button:disabled {
+    opacity: 0.4; cursor: not-allowed;
+  }
+  .pagination .page-info {
+    font-size: 14px; color: var(--ink); font-weight: 500;
+  }
+
+  .petal {
+    position: absolute; border-radius: 58% 42% 60% 40%/55% 45% 55% 45%;
+    filter: blur(1px); opacity: 0.25;
+    background: linear-gradient(160deg, var(--rose-1), var(--rose-2));
+    box-shadow: inset -6px -6px 14px rgba(255,255,255,0.4), inset 6px 6px 18px rgba(120,40,30,0.2);
+    pointer-events: none; z-index: 1;
+  }
+  .petal.tl { width: 250px; height: 270px; top: -20px; left: -40px; transform: rotate(-15deg); }
+  .petal.tr { width: 200px; height: 220px; top: 100px; right: -60px; transform: rotate(35deg); }
+  .petal.bl { width: 220px; height: 240px; bottom: 40px; left: -20px; transform: rotate(50deg); }
+  .petal.br { width: 280px; height: 300px; bottom: -40px; right: -40px; transform: rotate(-25deg); }
+
+  .brand { text-align: center; margin-bottom: 45px; position: relative; z-index: 2; }
+  .brand h1 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 700;
+    letter-spacing: 0.25em; font-size: clamp(32px, 5vw, 48px); margin: 0;
+    color: var(--gold-2); text-transform: uppercase;
+  }
+  .brand .by { font-size: 18px; letter-spacing: 0.05em; color: var(--ink); margin-top: 5px; text-transform: uppercase; }
+  .brand .by b { font-family: 'Allura', cursive; color: var(--rose-2); font-size: 36px; font-weight: 400; margin-left: 5px; text-transform: none; }
+
+  /* GRILLE AUTOMATIQUE */
+  .grid-container {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px; width: 100%; max-width: 1200px;
+  }
+
+  .card {
+    background: var(--card); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    border-radius: 24px; box-shadow: 0 15px 35px rgba(90,50,40,0.1);
+    border: 1px solid rgba(255,255,255,0.6); padding: 24px;
+    display: flex; flex-direction: column; transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 22px 45px rgba(90,50,40,0.15); }
+
+  .product-photo { border-radius: 16px; overflow: hidden; aspect-ratio: 3/4; box-shadow: 0 8px 20px rgba(0,0,0,0.08); border: 3px solid #fff; margin-bottom: 20px; position: relative; }
+  .product-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .card-badge {
+    position: absolute; top: 12px; right: 12px; font-size: 10px; font-weight: 600; color: var(--gold-2);
+    border: 1px solid var(--gold-1); border-radius: 20px; padding: 4px 10px; background: rgba(255, 253, 249, 0.95); letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  .info-block { flex: 1; display: flex; flex-direction: column; }
+  .label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7a7165; margin: 0 0 8px; }
+
+  .swatches { display: flex; gap: 8px; margin-bottom: 15px; }
+  .swatch {
+    width: 18px; height: 18px; border-radius: 50%; border: none; padding: 0;
+    box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px rgba(0,0,0,0.08); cursor: pointer;
+  }
+  .swatch.noir { background: #1a1a1a; }
+  .swatch.sable { background: var(--sand); }
+  .swatch.olive { background: var(--olive); }
+  .swatch.active { box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px var(--gold-2); }
+
+  .size-btn {
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e1dad0; background: #fff;
+    font-size: 11px; font-weight: 500; color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .size-btn.sel { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
+
+  .title { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; margin: 0 0 4px; color: var(--ink); line-height: 1.2; }
+  .title em { color: var(--gold-2); font-style: italic; font-weight: 500; }
+  .subtitle { font-size: 13px; color: #7e756c; margin: 0 0 15px; line-height: 1.4; }
+  .price-row { margin-bottom: 15px; }
+  .price { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--ink); }
+
+  .sizes-wrapper { margin-bottom: 20px; }
+  .swatch:focus-visible,
+  .size-btn:focus-visible,
+  .cta:focus-visible {
+    outline: 3px solid rgba(221,185,121,0.85);
+    outline-offset: 2px;
+  }
+
+  .desc-text { font-size: 12px; color: #6a6157; line-height: 1.5; border-top: 1px dashed rgba(0,0,0,0.06); padding-top: 12px; margin-bottom: 20px; }
+
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 14px 20px; border-radius: 40px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #25d366, #128c7e); color: #fff;
+    font-family: 'Poppins', sans-serif; font-weight: 600; letter-spacing: 0.05em; font-size: 12px;
+    text-transform: uppercase; box-shadow: 0 6px 15px rgba(18, 140, 126, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s; margin-top: auto;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(18, 140, 126, 0.3); }
+
+  /* NOVEAU FOOTER LUXE */
+  footer {
+    background: rgba(44, 38, 32, 0.96);
+    color: #fdf3f0;
+    padding: 50px 24px 25px;
+    font-size: 13px;
+    font-weight: 300;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    border-top: 2px solid var(--gold-1);
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto 35px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    text-align: left;
+  }
+
+  .footer-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-1);
+    font-size: 19px;
+    letter-spacing: 0.06em;
+    margin-top: 0;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  .footer-section p {
+    margin: 8px 0;
+    line-height: 1.6;
+    color: #dcd1c4;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: #a89e92;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .footer-content {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 25px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .stage { padding: 30px 14px; }
+    .brand { margin-bottom: 30px; }
+    .grid-container { grid-template-columns: 1fr; gap: 20px; }
+    .card { padding: 18px; border-radius: 20px; }
+    .product-photo { margin-bottom: 16px; }
+    .cta { font-size: 11px; padding: 13px 16px; }
+    .pagination { margin-top: 20px; gap: 10px; margin-bottom: 15px; }
+    .pagination button { padding: 8px 15px; font-size: 12px; }
+    .pagination .page-info { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="stage">
+    <span class="petal tl"></span><span class="petal tr"></span><span class="petal bl"></span><span class="petal br"></span>
+
+    <div class="brand">
+      <h1>LAFILLE-CISHINE</h1>
+      <div class="by">by <b>CINO</b></div>
+    </div>
+
+    <!-- C'est ici que JavaScript va injecter toutes les cartes automatiquement -->
+    <div class="grid-container" id="boutique-grid"></div>
+    
+    <div class="pagination" id="pagination-container">
+      <button id="prev-page" type="button">Précédent</button>
+      <span class="page-info" id="page-info">Page 1 sur 1</span>
+      <button id="next-page" type="button">Suivant</button>
+    </div>
+  </div>
+
+  <!-- STRUCTURE DU NOUVEAU FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>LAFILLE-CISHINE</h3>
+        <p>Une collection unique pensée pour allier la performance du sport à l'élégance de la haute couture.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Commandes &amp; Livraison</h3>
+        <p>📍 Basé à Cotonou, Bénin</p>
+        <p>📦 Livraison rapide partout au Bénin et à l'international.</p>
+        <p>💬 Validation et paiement personnalisés sur WhatsApp.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Pro</h3>
+        <p>📞 +229 01 92 72 05 62</p>
+        <p>✉️ contact@lafille-cishne.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 LAFILLE-CISHNE by CINO. Tous droits réservés.
+    </div>
+  </footer>
+
+  <script>
+    let mesArticles = [];
+    const ARTICLES_PAR_PAGE = 12;
+    let pageCourante = 1;
+
+    function getPageArticles() {
+      const debut = (pageCourante - 1) * ARTICLES_PAR_PAGE;
+      const fin = debut + ARTICLES_PAR_PAGE;
+      return mesArticles.slice(debut, fin);
+    }
+
+    function calculerTotalPages() {
+      return Math.ceil(mesArticles.length / ARTICLES_PAR_PAGE);
+    }
+
+    async function chargerArticles() {
+      try {
+        const response = await fetch('articles.json');
+        mesArticles = await response.json();
+        genererBoutique();
+      } catch (error) {
+        console.error('Erreur chargement articles:', error);
+      }
+    }
+
+    function genererBoutique() {
+      const grid = document.getElementById('boutique-grid');
+      grid.innerHTML = "";
+
+      const articlesAffiches = getPageArticles();
+      const totalPages = calculerTotalPages();
+
+      articlesAffiches.forEach(article => {
+        let taillesHTML = "";
+        article.tailles.forEach(taille => {
+          const estSelectionnee = taille === article.tailleSelectionnee;
+          taillesHTML += `
+            <button class="size-btn ${estSelectionnee ? 'sel' : ''}" type="button" aria-label="Taille ${taille}" aria-pressed="${estSelectionnee ? 'true' : 'false'}">
+              ${taille}
+            </button>
+          `;
+        });
+
+        const cardHTML = `
+          <div class="card">
+            <div class="product-photo">
+              <span class="card-badge">${article.badge}</span>
+              <img src="${article.image}" alt="${article.titre}">
+            </div>
+            <div class="info-block">
+              <p class="label">Coloris</p>
+              <div class="swatches">
+                <button class="swatch ${article.couleurClasse} active" type="button" aria-label="Coloris ${article.couleurNom}" aria-pressed="true" data-couleur="${article.couleurNom}"></button>
+              </div>
+              <h2 class="title">${article.titre} <em>– ${article.couleurNom}</em></h2>
+              <p class="subtitle">${article.sousTitre}</p>
+              <div class="price-row">
+                <span class="price">${article.prix}</span>
+              </div>
+              <div class="sizes-wrapper">
+                <p class="label">Tailles dispo</p>
+                <div class="sizes">${taillesHTML}</div>
+              </div>
+              <div class="desc-text">${article.description}</div>
+              <button class="cta" type="button" data-article="${article.titre}" data-couleur="${article.couleurNom}" data-taille="${article.tailleSelectionnee}" aria-label="Commander ${article.titre} sur WhatsApp">
+                COMMANDER SUR WHATSAPP
+              </button>
+            </div>
+          </div>
+        `;
+        grid.innerHTML += cardHTML;
+      });
+
+      document.getElementById('page-info').textContent = `Page ${pageCourante} sur ${totalPages}`;
+      document.getElementById('prev-page').disabled = pageCourante === 1;
+      document.getElementById('next-page').disabled = pageCourante >= totalPages;
+      
+      const paginationContainer = document.getElementById('pagination-container');
+      paginationContainer.style.display = totalPages > 1 ? 'flex' : 'none';
+
+      attacherEvenementsCartes();
+    }
+
+    function attacherEvenementsCartes() {
+      document.querySelectorAll('.size-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const card = button.closest('.card');
+          const taille = button.textContent.trim();
+
+          card.querySelectorAll('.size-btn').forEach(item => {
+            const estSelectionnee = item === button;
+            item.classList.toggle('sel', estSelectionnee);
+            item.setAttribute('aria-pressed', estSelectionnee ? 'true' : 'false');
+          });
+
+          const cta = card.querySelector('.cta');
+          cta.dataset.taille = taille;
+          cta.setAttribute('aria-label', `Commander ${cta.dataset.article} en taille ${taille} sur WhatsApp`);
+        });
+      });
+
+      document.querySelectorAll('.swatch').forEach(button => {
+        button.addEventListener('click', () => {
+          const card = button.closest('.card');
+          const couleur = button.dataset.couleur;
+          button.setAttribute('aria-pressed', 'true');
+
+          const cta = card.querySelector('.cta');
+          cta.dataset.couleur = couleur;
+          cta.setAttribute('aria-label', `Commander ${cta.dataset.article} en coloris ${couleur} sur WhatsApp`);
+        });
+      });
+
+      document.querySelectorAll('.cta').forEach(button => {
+        button.addEventListener('click', () => {
+          const message = `Bonjour LAFILLE-CISHNE, je souhaite commander l'article : ${button.dataset.article} en couleur ${button.dataset.couleur} et taille ${button.dataset.taille}.`;
+          const lienWhatsApp = `https://wa.me/2290192720562?text=${encodeURIComponent(message)}`;
+          window.open(lienWhatsApp, '_blank', 'noopener,noreferrer');
+        });
+      });
+    }
+
+    document.getElementById('prev-page').addEventListener('click', () => {
+      if (pageCourante > 1) {
+        pageCourante--;
+        genererBoutique();
+        window.scrollTo({ top: 0, behavior: 'smooth' }); // Remonte proprement en haut au changement de page
+      }
+    });
+
+    document.getElementById('next-page').addEventListener('click', () => {
+      const totalPages = calculerTotalPages();
+      if (pageCourante < totalPages) {
+        pageCourante++;
+        genererBoutique();
+        window.scrollTo({ top: 0, behavior: 'smooth' }); // Remonte proprement en haut au changement de page
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', chargerArticles);
+  </script>
+</body>
+</html>
